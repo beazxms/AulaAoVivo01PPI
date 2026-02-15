@@ -1,0 +1,27 @@
+{
+  "name": "aulaaovivo01ppi",
+  "version": "1.0.0",
+  "description": "primeiro programa para internet usando node + express- trabalho PPI",
+  "type": "module",
+  "main": "index.js",
+  "keywords": [
+    "http",
+    "express",
+    "node",
+    "PPI"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/beazxms/AulaAoVivo01PPI.git"
+  },
+  "license": "ISC",
+  "author": "Beatriz Medeiros Silva",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "homepage": "https://github.com/beazxms/AulaAoVivo01PPI.git",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
