@@ -14,7 +14,7 @@ server.get('/', (req, res) => {
             <html>
                 <head><title>Instruções</title></head>
                 <body style="font-family: sans-serif; padding: 20px;">
-                    <h1>Calculadora de Reajuste Salarial</h1>
+                    <h1>Reajuste Salarial</h1>
                     <p>Informe os dados na URL seguindo o exemplo abaixo:</p>
                     <code style="background: #eee; padding: 10px; display: block;">
                         http://localhost:3000/?idade=25&sexo=M&salario_base=2000&anoContratacao=2014&matricula=12345
