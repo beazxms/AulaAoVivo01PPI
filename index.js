@@ -5,10 +5,10 @@ const porta = 3000;
 const server = express();
 
 server.get('/', (req, res) => {
-    // 1. Extração dos dados da URL (Query Params)
+    // Extração dos dados da URL (Query Params)
     const { idade, sexo, salario_base, anoContratacao, matricula } = req.query;
 
-    // 2. REQUISITO 1: Se não houver dados, exibe as instruções
+    // Exemplo
     if (!idade || !sexo || !salario_base || !anoContratacao || !matricula) {
         return res.send(`
             <html>
@@ -24,7 +24,7 @@ server.get('/', (req, res) => {
         `);
     }
 
-    // 3. Conversão e Validação (REQUISITO 2)
+    //Conversão e Validação dos dados
     const nIdade = parseInt(idade);
     const nSalario = parseFloat(salario_base);
     const nAno = parseInt(anoContratacao);
@@ -32,11 +32,11 @@ server.get('/', (req, res) => {
     const anoAtual = 2026;
     const tempoCasa = anoAtual - nAno;
 
-    if (nIdade <= 16 || isNaN(nSalario) || nAno <= 1960 || nMatricula <= 0) {
-        return res.send("<h1>Erro: Dados inválidos! Verifique idade (>16), ano (>1960) e matrícula (>0).</h1>");
+    if (nIdade <= 18 || isNaN(nSalario) || nAno <= 1960 || nMatricula <= 0) {
+        return res.send("<h1>Erro: Dados inválidos! Verifique idade (>18), ano (>1960) e matrícula (>0).</h1>");
     }
 
-    // 4. Lógica da Tabela de Reajuste
+    //Tabela de Reajuste
     let reajustePercentual = 0;
     let valorFixo = 0;
 
@@ -74,7 +74,6 @@ server.get('/', (req, res) => {
     // Cálculo Final
     const salarioReajustado = (nSalario * (1 + reajustePercentual)) + valorFixo;
 
-    // 5. REQUISITO 4: Resposta dinâmica com dados do usuário e destaque
     res.send(`
         <html>
             <head>
