@@ -19,6 +19,10 @@ server.get('/', (req, res) => {
                     <code style="background: #eee; padding: 10px; display: block;">
                         http://localhost:3000/?idade=25&sexo=M&salario_base=2000&anoContratacao=2014&matricula=12345
                     </code>
+                    <script>
+                        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+                    </script>
+                    <script defer src="/_vercel/speed-insights/script.js"></script>
                 </body>
             </html>
         `);
@@ -33,7 +37,18 @@ server.get('/', (req, res) => {
     const tempoCasa = anoAtual - nAno;
 
     if (nIdade <= 18 || isNaN(nSalario) || nAno <= 1960 || nMatricula <= 0) {
-        return res.send("<h1>Erro: Dados inválidos! Verifique idade (>18), ano (>1960) e matrícula (>0).</h1>");
+        return res.send(`
+            <html>
+                <head><title>Erro</title></head>
+                <body style="font-family: sans-serif; padding: 20px;">
+                    <h1>Erro: Dados inválidos! Verifique idade (>18), ano (>1960) e matrícula (>0).</h1>
+                    <script>
+                        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+                    </script>
+                    <script defer src="/_vercel/speed-insights/script.js"></script>
+                </body>
+            </html>
+        `);
     }
 
     //Tabela de Reajuste
@@ -95,6 +110,10 @@ server.get('/', (req, res) => {
                 <hr>
                 <p>Salário Reajustado:</p>
                 <div class="destaque">R$ ${salarioReajustado.toFixed(2)}</div>
+                <script>
+                    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+                </script>
+                <script defer src="/_vercel/speed-insights/script.js"></script>
             </body>
         </html>
     `);
